@@ -1,4 +1,5 @@
 autostart = [
+    "~/.config/driftwm/scripts/nightlight-always.sh restore",
     "noctalia",
     # gnome-keyring is started+unlocked by PAM (pam_gnome_keyring auto_start in /etc/pam.d/greetd),
     # and driftwm-session imports the PAM env into systemd/D-Bus before driftwm launches. Systemd's
@@ -69,6 +70,7 @@ speed_max = 0.0
 animation_speed = 0.5
 
 [keybindings]
+"mod+shift+n" = "exec ~/.config/driftwm/scripts/nightlight-always.sh toggle"
 "mod+shift+end" = "exec ~/.config/driftwm/scripts/vm-passthrough.sh"
 "alt+mod+k" = "exec ~/.config/driftwm/scripts/show-keybinds.sh"
 "ctrl+mod+w" = "move-to-snap up"
