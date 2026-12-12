@@ -11,7 +11,7 @@ PACMAN_PKGS=(
     swaync swayosd thunar
     kvantum kvantum-qt5
     easyeffects fastfetch 
-    grim slurp wl-clipboard
+    grim slurp wl-clipboard unzip
     networkmanager upower smartmontools
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
 )
