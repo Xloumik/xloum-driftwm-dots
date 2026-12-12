@@ -61,15 +61,14 @@
 
 ## Keybindings
 
-> Check `~/.config/driftwm/` to confirm or customize bindings for your exact `driftwm` build.
-
 | Action | Shortcut | Notes |
 | :--- | :--- | :--- |
-| **Terminal (`foot`)** | `Super + Return` *(verify in `driftwm` config)* | Opens `foot` with Everforest theme |
-| **App Launcher (`fuzzel` / `wofi`)** | `Super + D` *(verify in `driftwm` config)* | Launch installed applications |
-| **Close Focused Window** | `Super + Q` *(verify in `driftwm` config)* | Closes active window |
-| **Switch Keyboard Layout** | `Alt + Shift` / `Super + Space` *(verify in config)* | Configured `us,ua` layouts |
-| **Notifications Center** | `swaync` shortcut *(verify in config)* | Opens notification panel |
+| **Terminal (`foot`)** | `Mod + T` | Opens `foot` with Everforest theme |
+| **App Launcher (`fuzzel` / `wofi`)** | `Mod + Space` | Launch installed applications |
+| **Close Focused Window** | `Mod + Q` | Closes active window |
+| **View All Keybindings** | `Mod + Alt + K` | Shows all configured keybindings |
+| **Switch Keyboard Layout** | `Shift + Alt` | Configured `us,ua` layouts |
+| **Notifications Center** | `swaync` | Opens notification panel |
 
 ---
 
