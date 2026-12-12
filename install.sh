@@ -124,6 +124,76 @@ rm -f  "$HOME/.local/bin/oh-my-posh"
 
 success "Configurations, Noctalia Osaka Jade palette, and Fastfetch assets deployed."
 
+# --- Deploy Cursor Theme ---
+mkdir -p "$HOME/.icons/default" "$HOME/.local/share/icons/default" "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
+
+CURSOR_SRC=""
+if [ -d "$SCRIPT_DIR/icons/ArchCursorTheme" ]; then
+  CURSOR_SRC="$SCRIPT_DIR/icons/ArchCursorTheme"
+elif [ -f "$HOME/Downloads/135902-ArchCursorTheme.tar.tar" ]; then
+  TMP_CUR="$(mktemp -d)"
+  tar -xf "$HOME/Downloads/135902-ArchCursorTheme.tar.tar" -C "$TMP_CUR" 2>/dev/null || true
+  if [ -d "$TMP_CUR/ArchCursorTheme" ]; then
+    CURSOR_SRC="$TMP_CUR/ArchCursorTheme"
+  elif [ -d "$TMP_CUR/cursors" ]; then
+    CURSOR_SRC="$TMP_CUR"
+  fi
+fi
+
+if [ -n "${CURSOR_SRC:-}" ] && [ -d "$CURSOR_SRC" ]; then
+  if [ -d "$HOME/.local/share/icons/ArchCursorTheme" ] || [ -d "$HOME/.icons/ArchCursorTheme" ]; then
+    mkdir -p "$BACKUP_DIR/icons"
+    [ -d "$HOME/.local/share/icons/ArchCursorTheme" ] && cp -rL "$HOME/.local/share/icons/ArchCursorTheme" "$BACKUP_DIR/icons/" 2>/dev/null || true
+    [ -d "$HOME/.icons/ArchCursorTheme" ] && cp -rL "$HOME/.icons/ArchCursorTheme" "$BACKUP_DIR/icons/home-icons-ArchCursorTheme" 2>/dev/null || true
+  fi
+  rm -rf "$HOME/.icons/ArchCursorTheme" "$HOME/.local/share/icons/ArchCursorTheme"
+  cp -rL "$CURSOR_SRC" "$HOME/.icons/ArchCursorTheme"
+  cp -rL "$CURSOR_SRC" "$HOME/.local/share/icons/ArchCursorTheme"
+
+  for theme_dir in "$HOME/.icons/ArchCursorTheme" "$HOME/.local/share/icons/ArchCursorTheme"; do
+    if [ ! -f "$theme_dir/index.theme" ]; then
+      cat << 'CURTHEME' > "$theme_dir/index.theme"
+[Icon Theme]
+Name=ArchCursorTheme
+Comment=Arch cursor theme
+Inherits=hicolor
+CURTHEME
+    fi
+  done
+fi
+
+if [ -n "${TMP_CUR:-}" ] && [ -d "${TMP_CUR:-}" ]; then
+  rm -rf "$TMP_CUR"
+fi
+
+cat << 'THEME' > "$HOME/.icons/default/index.theme"
+[Icon Theme]
+Inherits=ArchCursorTheme
+THEME
+cp -f "$HOME/.icons/default/index.theme" "$HOME/.local/share/icons/default/index.theme"
+
+for gtk_ini in "$HOME/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"; do
+  if [ -f "$gtk_ini" ]; then
+    sed -i 's/^gtk-cursor-theme-name=.*/gtk-cursor-theme-name=ArchCursorTheme/' "$gtk_ini"
+    sed -i 's/^gtk-cursor-theme-size=.*/gtk-cursor-theme-size=24/' "$gtk_ini"
+    grep -q '^gtk-cursor-theme-name=' "$gtk_ini" || echo 'gtk-cursor-theme-name=ArchCursorTheme' >> "$gtk_ini"
+    grep -q '^gtk-cursor-theme-size=' "$gtk_ini" || echo 'gtk-cursor-theme-size=24' >> "$gtk_ini"
+  else
+    cat << 'GTKINI' > "$gtk_ini"
+[Settings]
+gtk-cursor-theme-name=ArchCursorTheme
+gtk-cursor-theme-size=24
+GTKINI
+  fi
+done
+
+find "$HOME/.config" -type f -name '*~[0-9]*~' -delete 2>/dev/null || true
+
+command -v gsettings >/dev/null 2>&1 && gsettings set org.gnome.desktop.interface cursor-theme 'ArchCursorTheme' 2>/dev/null || true
+command -v gsettings >/dev/null 2>&1 && gsettings set org.gnome.desktop.interface cursor-size 24 2>/dev/null || true
+success "Cursor theme (ArchCursorTheme) deployed."
+
+
 # ------------------------------------------------------------------------------
 step "5/5" "Configuring System Services & Collectors"
 # ------------------------------------------------------------------------------
