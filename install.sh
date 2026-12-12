@@ -10,7 +10,7 @@ PACMAN_PKGS=(
     foot kitty fuzzel wofi
     swaync swayosd thunar
     kvantum kvantum-qt5
-    easyeffects fastfetch oh-my-posh
+    easyeffects fastfetch 
     grim slurp wl-clipboard
     networkmanager upower smartmontools
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
