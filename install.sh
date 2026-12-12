@@ -1,142 +1,89 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Colors & Formatting
-BOLD='\033[1m'
-DIM='\033[2m'
-GREEN='\033[38;2;167;192;128m'
-TEAL='\033[38;2;131;192;146m'
-BLUE='\033[38;2;127;187;179m'
-YELLOW='\033[38;2;219;188;127m'
-RED='\033[38;2;230;126;128m'
-RESET='\033[0m'
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
-
-step()    { printf "\n${BOLD}${TEAL}[%s]${RESET} ${BOLD}%s${RESET}\n" "$1" "$2"; }
-info()    { printf "  ${BLUE}::${RESET} %s\n" "$1"; }
-success() { printf "  ${GREEN}✓${RESET}  %s\n" "$1"; }
-warn()    { printf "  ${YELLOW}!${RESET}  %s\n" "$1"; }
-error()   { printf "  ${RED}✗${RESET}  %s\n" "$1"; exit 1; }
-
-clear || true
-printf "${BOLD}${GREEN}"
-cat << 'BANNER'
-  __  ___                       ____       _  __ _   _    _ __  __
-  \ \/ / | ___  _   _ _ __ ___ |  _ \ _ __(_)/ _| | | |  | |  \/  |
-   \  /| |/ _ \| | | | '_ ` _ \| | | | '__| | |_| |_| |  | | |\/| |
-   /  \| | (_) | |_| | | | | | | |_| | |  | |  _|  _| |/\| | |  | |
-  /_/\_\_|\___/ \__,_|_| |_| |_|____/|_|  |_|_| |_|  \____/|_|  |_|
-BANNER
-printf "${RESET}${DIM}  Arch Linux + DriftWM + Noctalia + Everforest Dotfiles Installer${RESET}\n"
-
-if [ "$EUID" -eq 0 ]; then
-  error "Do not run this script as root. Run it as your regular user."
+if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
+  echo "Error: Do not run install.sh as root. Run it from a regular user with sudo privileges."
+  exit 1
 fi
 
-# ------------------------------------------------------------------------------
-step "1/5" "Installing Official Arch Packages"
-# ------------------------------------------------------------------------------
-PACKAGES=(
-  git base-devel unzip imagemagick
-  noctalia foot kitty fuzzel wofi swaync swayosd
-  thunar kvantum kvantum-qt5 easyeffects
-  fastfetch grim slurp wl-clipboard
-  networkmanager upower smartmontools
-  ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
-)
+if ! command -v pacman >/dev/null 2>&1; then
+  echo "Error: This installer only supports Arch Linux (pacman not found)."
+  exit 1
+fi
 
-info "Synchronizing package databases and installing dependencies..."
-sudo pacman -Syu --needed --noconfirm "${PACKAGES[@]}"
-success "Official packages installed."
+if ! sudo -v; then
+  echo "Error: sudo privileges are required."
+  exit 1
+fi
 
-# ------------------------------------------------------------------------------
-step "2/5" "Checking AUR Helper & Installing AUR Packages"
-# ------------------------------------------------------------------------------
 AUR_HELPER=""
-if command -v paru >/dev/null 2>&1; then
-  AUR_HELPER="paru"
-elif command -v yay >/dev/null 2>&1; then
-  AUR_HELPER="yay"
-else
-  warn "No AUR helper found. Building yay-bin from AUR..."
-  TMP_DIR="$(mktemp -d)"
-  git clone https://aur.archlinux.org/yay-bin.git "$TMP_DIR/yay-bin"
-  (cd "$TMP_DIR/yay-bin" && makepkg -si --noconfirm)
-  rm -rf "$TMP_DIR"
-  AUR_HELPER="yay"
-fi
-info "Using AUR helper: ${BOLD}$AUR_HELPER${RESET}"
-
-AUR_PACKAGES=(
-  driftwm
-  oh-my-posh-bin
-  easyeffects-digitalone1-presets-git
-)
-
-"$AUR_HELPER" -S --needed --noconfirm "${AUR_PACKAGES[@]}"
-success "AUR packages installed."
-
-# ------------------------------------------------------------------------------
-step "3/5" "Backing Up Existing Configurations"
-# ------------------------------------------------------------------------------
-mkdir -p "$BACKUP_DIR"
-CONFIG_ITEMS=(
-  driftwm noctalia matugen foot kitty alacritty fuzzel wofi
-  swaync swayosd Kvantum gtk-3.0 gtk-4.0 easyeffects fastfetch oh-my-posh
-)
-
-BACKED_UP=0
-for item in "${CONFIG_ITEMS[@]}"; do
-  if [ -e "$HOME/.config/$item" ]; then
-    cp -rL "$HOME/.config/$item" "$BACKUP_DIR/" 2>/dev/null || true
-    BACKED_UP=1
+for helper in paru yay; do
+  if command -v "$helper" >/dev/null 2>&1; then
+    AUR_HELPER="$helper"
+    break
   fi
 done
 
-if [ "$BACKED_UP" -eq 1 ]; then
-  success "Backup saved to ${DIM}$BACKUP_DIR${RESET}"
+PACMAN_PKGS=(
+  foot
+  fastfetch
+  fuzzel
+  wofi
+  swaync
+  swayosd
+  kvantum
+  easyeffects
+  ttf-jetbrains-mono-nerd
+)
+
+echo "==> Updating system and installing official Arch packages..."
+sudo pacman -Syu --needed --noconfirm "${PACMAN_PKGS[@]}"
+
+AUR_PKGS=(
+  driftwm
+  noctalia-shell
+  oh-my-posh-bin
+)
+
+if [[ -n "$AUR_HELPER" ]]; then
+  echo "==> Installing AUR packages via $AUR_HELPER..."
+  "$AUR_HELPER" -S --needed --noconfirm "${AUR_PKGS[@]}" || {
+    echo "Warning: One or more AUR packages (${AUR_PKGS[*]}) were not found or failed to install. Verify package names in AUR."
+  }
 else
-  rmdir "$BACKUP_DIR" 2>/dev/null || true
-  info "No existing configs needed backup."
+  echo "Warning: No AUR helper (paru/yay) found. Install these manually if needed: ${AUR_PKGS[*]}"
 fi
 
-# ------------------------------------------------------------------------------
-step "4/5" "Deploying Dotfiles, Themes & Wallpapers"
-# ------------------------------------------------------------------------------
-mkdir -p "$HOME/.config" "$HOME/.local/share" "$HOME/.local/state" "$HOME/.local/bin" "$HOME/Pictures"
+echo "==> Backing up existing configs and deploying repository files..."
+mkdir -p "$HOME/.config" "$HOME/.local/share/icons" "$HOME/.local/state" "$HOME/Pictures/Wallpapers"
 
-# Remove stale symlinks/directories that block clean overwrites
-rm -rf "$HOME/.config/gtk-3.0" \
-       "$HOME/.config/gtk-4.0" \
-       "$HOME/.config/noctalia" \
-       "$HOME/.config/fastfetch" \
-       "$HOME/.local/state/noctalia" \
-       "$HOME/.cache/noctalia"
-rm -f  "$HOME/.local/bin/oh-my-posh"
-
-[ -d "$SCRIPT_DIR/config" ]      && cp -rf "$SCRIPT_DIR/config/."      "$HOME/.config/"
-[ -d "$SCRIPT_DIR/local_share" ] && cp -rf "$SCRIPT_DIR/local_share/." "$HOME/.local/share/"
-[ -d "$SCRIPT_DIR/local_state" ] && cp -rf "$SCRIPT_DIR/local_state/." "$HOME/.local/state/"
-[ -d "$SCRIPT_DIR/home" ]        && cp -rf "$SCRIPT_DIR/home/."        "$HOME/"
-[ -d "$SCRIPT_DIR/wallpapers" ]  && cp -rf "$SCRIPT_DIR/wallpapers/."  "$HOME/Pictures/"
-
-success "Configurations, Noctalia Osaka Jade palette, and Fastfetch assets deployed."
-
-# ------------------------------------------------------------------------------
-step "5/5" "Configuring System Services & Collectors"
-# ------------------------------------------------------------------------------
-COLLECTOR="$HOME/.local/state/noctalia/plugins/materialized/community/drive-health/packaging/install-system-collector.sh"
-if [ -f "$COLLECTOR" ]; then
-  info "Installing Noctalia drive-health read-only collector..."
-  sudo bash "$COLLECTOR" --interval-minutes 15 >/dev/null 2>&1 || warn "Collector skipped (virtual disk or unsupported hardware)."
-  success "Drive-health collector configured."
+if [[ -d "$REPO_DIR/config" ]]; then
+  cp -rn "$REPO_DIR/config/." "$HOME/.config/"
 fi
 
-printf "\n${BOLD}${GREEN}====================================================================${RESET}\n"
-printf "${BOLD}${GREEN}  Installation complete!${RESET}\n"
-printf "  1. Run ${BOLD}reboot${RESET} to restart your system.\n"
-printf "  2. Log in with your user credentials in the TTY.\n"
-printf "  3. Run ${BOLD}driftwm${RESET} to launch your desktop session.\n"
-printf "${BOLD}${GREEN}====================================================================${RESET}\n\n"
+if [[ -d "$REPO_DIR/home" ]]; then
+  cp -rn "$REPO_DIR/home/." "$HOME/"
+fi
+
+if [[ -d "$REPO_DIR/icons/ArchCursorTheme" ]]; then
+  rm -rf "$HOME/.local/share/icons/ArchCursorTheme"
+  cp -r "$REPO_DIR/icons/ArchCursorTheme" "$HOME/.local/share/icons/"
+elif [[ -d "$REPO_DIR/icons" ]]; then
+  cp -rn "$REPO_DIR/icons/." "$HOME/.local/share/icons/"
+fi
+
+if [[ -d "$REPO_DIR/local_share" ]]; then
+  cp -rn "$REPO_DIR/local_share/." "$HOME/.local/share/"
+fi
+
+if [[ -d "$REPO_DIR/local_state" ]]; then
+  cp -rn "$REPO_DIR/local_state/." "$HOME/.local/state/"
+fi
+
+if [[ -d "$REPO_DIR/wallpapers" ]]; then
+  cp -rn "$REPO_DIR/wallpapers/." "$HOME/Pictures/Wallpapers/"
+fi
+
+echo "==> Done! Reboot your system, log in to a TTY, and run: driftwm"

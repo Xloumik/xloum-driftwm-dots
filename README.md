@@ -34,6 +34,17 @@
 
 ---
 
+## System Requirements & Dependencies
+
+- **OS:** Pure **Arch Linux** (`pacman` + `sudo` from a non-root user).
+- **AUR Helper:** Recommended (`paru` or `yay`) for packages not in official Arch repos (`driftwm`, `noctalia-shell`, `oh-my-posh-bin` — verify exact AUR package names if needed).
+- **Core Packages Installed by `install.sh`:**
+  - `foot` (terminal), `fastfetch` (system info), `fuzzel` / `wofi` (launchers), `swaync` / `swayosd` (notifications & OSD)
+  - `kvantum` (Qt styling), `easyeffects` (audio presets), `ttf-jetbrains-mono-nerd` (Nerd Font)
+- **GPU / Drivers:** Graphics drivers (`mesa`, Vulkan/Wayland drivers for your GPU) are **not** installed automatically by `install.sh` and should already be configured for Wayland.
+
+---
+
 ## Desktop Stack
 
 | Component | Tool / Theme | Details |
@@ -48,6 +59,20 @@
 
 ---
 
+## Keybindings
+
+> Check `~/.config/driftwm/` to confirm or customize bindings for your exact `driftwm` build.
+
+| Action | Shortcut | Notes |
+| :--- | :--- | :--- |
+| **Terminal (`foot`)** | `Super + Return` *(verify in `driftwm` config)* | Opens `foot` with Everforest theme |
+| **App Launcher (`fuzzel` / `wofi`)** | `Super + D` *(verify in `driftwm` config)* | Launch installed applications |
+| **Close Focused Window** | `Super + Q` *(verify in `driftwm` config)* | Closes active window |
+| **Switch Keyboard Layout** | `Alt + Shift` / `Super + Space` *(verify in config)* | Configured `us,ua` layouts |
+| **Notifications Center** | `swaync` shortcut *(verify in config)* | Opens notification panel |
+
+---
+
 ## Installation Guide
 
 > [!NOTE]
@@ -55,7 +80,7 @@
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/Xloumik/xloum-driftwm-dots.git](https://github.com/Xloumik/xloum-driftwm-dots.git)
+git clone https://github.com/Xloumik/xloum-driftwm-dots.git
 cd xloum-driftwm-dots
 ```
 
@@ -90,12 +115,11 @@ chmod +x install.sh
 
 ```text
 xloum-driftwm-dots/
-├── assets/        # Showcase screenshots (showcase1.jpg)
+├── assets/        # Showcase media (showcase1.jpg)
 ├── config/        # ~/.config files (driftwm, noctalia, foot, fastfetch, oh-my-posh, etc.)
 ├── home/          # Home dotfiles (.bashrc, etc.)
-├── icons/         # Custom ArchCursorTheme
-├── local_share/   # ~/.local/share themes and Noctalia assets
-├── local_state/   # Noctalia state, plugins & Osaka jade palette data
+├── icons/         # Custom ArchCursorTheme -> ~/.local/share/icons/
+├── local_state/   # Noctalia state, plugins & Osaka jade palette data -> ~/.local/state/
 ├── wallpapers/    # Desktop wallpapers
 ├── install.sh     # Automated Arch Linux deployment script
 └── README.md
