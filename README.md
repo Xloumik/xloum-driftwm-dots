@@ -95,6 +95,7 @@ chmod +x install.sh
    reboot
    ```
 2. Log in with your username and password in the TTY.
+
 3. Start the desktop session:
    ```bash
    driftwm
