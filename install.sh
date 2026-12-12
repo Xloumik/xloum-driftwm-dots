@@ -57,3 +57,10 @@ if [ -d "$BACKUP_DIR" ]; then
     echo "Старі конфіги збережено в: $BACKUP_DIR"
 fi
 echo "Перезавантаж сесію або запусти driftwm."
+
+# --- Sync all configs & terminal/noctalia colors ---
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+mkdir -p "$HOME/.config"
+[ -d "$SCRIPT_DIR/config" ] && cp -rf "$SCRIPT_DIR/config/." "$HOME/.config/"
+[ -d "$SCRIPT_DIR/home" ] && cp -rf "$SCRIPT_DIR/home/." "$HOME/"
+command -v oh-my-posh >/dev/null 2>&1 || curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin

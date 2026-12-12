@@ -1,0 +1,202 @@
+autostart = [
+    "noctalia",
+    # gnome-keyring is started+unlocked by PAM (pam_gnome_keyring auto_start in /etc/pam.d/greetd),
+    # and driftwm-session imports the PAM env into systemd/D-Bus before driftwm launches. Systemd's
+    # gnome-keyring .socket/.service are masked to keep PAM as the sole starter.
+    "~/.config/driftwm/scripts/battery_notify.sh",
+    "~/.config/driftwm/scripts/idle.sh",
+    "sway-audio-idle-inhibit",
+    "~/.config/driftwm/scripts/audio_wake.sh",
+    "rounded-corners --radius 10",
+    "setsid -f waybar -c ~/.config/waybar/topbar.jsonc -s ~/.config/waybar/topbar.css >/dev/null 2>&1",
+]
+
+focus_follows_mouse = true
+window_placement = "auto"
+
+[session]
+restore_camera = true
+restore_windows = true
+restore_bookmarks = true
+
+[env]
+XCURSOR_THEME = "ArchCursorTheme"
+XCURSOR_SIZE = "24"
+GTK_THEME = "Everforest-Green-Dark"
+QT_QPA_PLATFORMTHEME = "gtk3"
+
+[input.keyboard]
+layout = "us,ua,ru"
+remember_layout_per_window = true
+options = "grp:alt_shift_toggle"
+
+[zoom]
+reset_on_new_window = false
+
+[cursor]
+theme = "ArchCursorTheme"
+
+[decorations]
+bg_color = "#2d353b"
+fg_color = "#d3c6aa"
+border_width = 2
+border_color = "#475258"
+border_color_focused = "#a7c080"
+shadow = false
+[background]
+type = "wallpaper"
+path = "~/Pictures/thunderstorm-sea.png"
+[output.outline]
+color="#faf4ed"
+
+[mouse]
+decoration_resize_snapped = true
+decoration_fit_snapped = true
+
+[snap]
+gap = 5
+distance = 10
+
+[navigation]
+camera_speed = 0.3
+anchors = [[0,0]]
+
+[navigation.edge_pan]
+cursor_pan = false
+speed_max = 0.0
+
+[effects]
+animation_speed = 0.5
+
+[keybindings]
+"mod+shift+end" = "exec ~/.config/driftwm/scripts/vm-passthrough.sh"
+
+[mouse.on-canvas]
+"mod+ctrl+wheel-up" = "zoom-in"
+"mod+ctrl+wheel-down" = "zoom-out"
+
+[mouse.on-window]
+"mod+ctrl+wheel-up" = "zoom-in"
+"mod+ctrl+wheel-down" = "zoom-out"
+"alt+middle" = "fill-window"
+"alt+left" = "none"
+"alt+shift+left" = "none"
+"mod+left" = "move-window"
+"mod+shift+left" = "move-snapped-windows"
+
+[gestures.on-window]
+"alt+3-finger-swipe" = "resize-window-snapped"
+"alt+shift+3-finger-swipe" = "resize-window"
+
+# Shared defaults for all drift-* widgets (sticky-on flags, last-wins scalars)
+[[window_rules]]
+app_id = "drift-*"
+widget = true
+decoration = "minimal"
+
+[[window_rules]]
+app_id = "drift-clock"
+position = [-79, 195]
+size = [315, 140]
+
+[[window_rules]]
+app_id = "drift-stats"
+position = [-79, -1]
+size = [315, 240]
+
+[[window_rules]]
+app_id = "drift-canvas"
+position = [-114, -177]
+size = [245, 100]
+
+[[window_rules]]
+app_id = "drift-layout"
+position = [51, -177]
+size = [74, 100]
+
+[[window_rules]]
+app_id = "drift-calendar"
+position = [190, -1]
+size = [211, 240]
+
+[[window_rules]]
+app_id = "drift-weather"
+position = [190, 195]
+size = [211, 140]
+
+[[window_rules]]
+app_id = "drift-notif"
+position = [195, -177]
+size = [206, 100]
+
+[[window_rules]]
+app_id = "drift-power"
+position = [276, -247]
+size = [39, 29]
+
+[[window_rules]]
+app_id = "drift-power-menu"
+position = [276, -361]
+decoration = "server"
+
+# Cosmic settings: hide winit window helper and apply fixed window size
+[[window_rules]]
+title = "winit window"
+widget = true
+
+[[window_rules]]
+app_id = "com.system76.CosmicSettings"
+size = [500, 725]
+
+[[window_rules]]
+app_id = "org.gnome.Papers"
+size = [800, 900]
+
+# Zed notification
+[[window_rules]]
+app_id = "dev.zed.Zed"
+title = ""
+pinned_to_screen = true
+position = [600, -465]
+focus_on_open = false
+
+# Server side decoration
+[[window_rules]]
+app_id = "org.telegram.desktop"
+decoration = "server"
+
+[[window_rules]]
+app_id = "org.telegram.desktop"
+title = "Media viewer"
+decoration = "none"
+opacity = 0.999
+
+[[window_rules]]
+app_id = "zen"
+title = "Picture-in-Picture"
+pinned_to_screen = true
+position = [540, -350]
+size = [570, 320]
+decoration = "none"
+
+[[window_rules]]
+app_id = "Alacritty"
+suspend_on_close = false
+opacity = 0.8
+blur = true
+
+[[window_rules]]
+app_id = "footclient"
+restore_windows = true
+decoration = "minimal"
+
+[[window_rules]]
+app_id = "REAPER"
+decoration = "minimal"
+
+# Autostart Waybar top bar detached from terminal
+# Check driftwm's startup key name in config.toml if this key is ignored
+
+[[outputs]]
+name = "*"
+mode = "max"
