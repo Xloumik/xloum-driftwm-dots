@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌲 xloum-driftwm-dots
+# xloum-driftwm-dots
 
 **A clean, dark Everforest & Osaka Jade Wayland desktop setup built specifically for DriftWM on Arch Linux.**
 
@@ -14,31 +14,31 @@
 
 ---
 
-## ⚠️ Disclaimer & Support
+## Disclaimer & Support
 
 > [!IMPORTANT]
 > - **Built for DriftWM:** These dotfiles are specifically configured for **DriftWM** with **Noctalia** on Wayland.
 > - **Tested Only on Arch Linux:** This setup has **only been tested on Arch Linux**. Other distributions or Arch derivatives are not officially supported.
 > - **Work in Progress:** Minor bugs or visual quirks may still appear depending on your hardware or display setup.
-> - **Found a bug?** Message me on Telegram: **[@rlyfreak](https://t.me/rlyfreak)** — I will do my best to fix issues and keep everything clean and polished!
+> - **Found a bug?** Message me on Telegram: **[@rlyfreak](https://t.me/rlyfreak)** — I will do my best to fix issues and keep everything clean and polished.
 
 ---
 
-## ✨ Desktop Stack
+## Desktop Stack
 
 | Component | Tool / Theme | Details |
 | :--- | :--- | :--- |
 | **Window Manager** | `driftwm` | Wayland compositor (`us,ua` keyboard layouts) |
-| **Desktop Shell** | `noctalia` | Bar, widgets, plugins & `Osaka jade` palette (based on [nixxoq/dotfiles](https://github.com/nixxoq/dotfiles)) |
+| **Desktop Shell** | `noctalia` | Bar, widgets, plugins & `Osaka jade` palette (adapted from [nixxoq/dotfiles](https://github.com/nixxoq/dotfiles)) |
 | **Terminal** | `foot` | `Everforest-Green-Dark` & `JetBrainsMono Nerd Font` |
-| **Prompt & Fetch** | `oh-my-posh` & `fastfetch` | `everforest.omp.json` + Sixel `nyarch.png` logo |
+| **Prompt & Fetch** | `oh-my-posh` & `fastfetch` | `everforest.omp.json` + fastfetch setup inspired by [LierB/fastfetch](https://github.com/LierB/fastfetch/tree/master) |
 | **Launcher & OSD** | `fuzzel`, `wofi`, `swaync`, `swayosd` | App launcher, notifications & volume/brightness OSD |
 | **GTK / Qt & Audio** | `Kvantum`, `EasyEffects` | Everforest GTK styling & audio presets |
-| **Cursor & Wallpaper** | `ArchCursorTheme` | Custom blue Arch cursor + `thunderstorm-sea.png` |
+| **Cursor & Wallpaper** | `ArchCursorTheme` | Custom blue Arch cursor + wallpaper from [maxhu08/dotfiles-old](https://github.com/maxhu08/dotfiles-old/tree/master) |
 
 ---
 
-## 🚀 Installation Guide
+## Installation Guide
 
 > [!NOTE]
 > Do **not** run `install.sh` as `root`. Run it from a regular user account with `sudo` privileges.
@@ -68,38 +68,36 @@ chmod +x install.sh
 
 ---
 
-## 📁 Repository Structure
+## Credits
+
+- **Noctalia Shell Config:** [nixxoq/dotfiles](https://github.com/nixxoq/dotfiles)
+- **Fastfetch Config:** [LierB/fastfetch](https://github.com/LierB/fastfetch/tree/master)
+- **Wallpapers:** [maxhu08/dotfiles-old](https://github.com/maxhu08/dotfiles-old/tree/master)
+
+---
+
+## Repository Structure
 
 ```text
 xloum-driftwm-dots/
-├── assets/        # Showcase screenshots & videos
+├── assets/        # Showcase screenshots (showcase1.jpg)
 ├── config/        # ~/.config files (driftwm, noctalia, foot, fastfetch, oh-my-posh, etc.)
 ├── home/          # Home dotfiles (.bashrc, etc.)
 ├── icons/         # Custom ArchCursorTheme
 ├── local_share/   # ~/.local/share themes and Noctalia assets
 ├── local_state/   # Noctalia state, plugins & Osaka jade palette data
-├── wallpapers/    # Desktop wallpapers (thunderstorm-sea.png)
+├── wallpapers/    # Desktop wallpapers
 ├── install.sh     # Automated Arch Linux deployment script
 └── README.md
 ```
 
 ---
 
-## 🙏 Credits
-
-- **Noctalia Shell Configuration:** Taken from and inspired by [nixxoq/dotfiles](https://github.com/nixxoq/dotfiles).
-
----
-
-## 📸 Showcase
+## Showcase
 
 <div align="center">
 
-<!-- Drag & drop your screenshots or .mp4 demo video here on GitHub, or uncomment below: -->
-<!-- ![Desktop Preview](assets/desktop.png) -->
-<!-- ![Terminal & Fastfetch](assets/terminal.png) -->
-
-*Screenshots and demo video coming soon!*
+![Showcase 1](assets/showcase1.jpg)
 
 </div>
 
