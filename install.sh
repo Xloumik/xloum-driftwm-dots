@@ -64,4 +64,6 @@ mkdir -p "$HOME/.config"
 rm -rf "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
 [ -d "$SCRIPT_DIR/config" ] && cp -rf "$SCRIPT_DIR/config/." "$HOME/.config/"
 [ -d "$SCRIPT_DIR/home" ] && cp -rf "$SCRIPT_DIR/home/." "$HOME/"
+mkdir -p "$HOME/.local/bin"
+export PATH="$HOME/.local/bin:$PATH"
 command -v oh-my-posh >/dev/null 2>&1 || curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin
