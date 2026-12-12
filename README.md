@@ -14,6 +14,16 @@
 
 ---
 
+## Showcase
+
+<div align="center">
+
+![Showcase 1](assets/showcase1.jpg)
+
+</div>
+
+---
+
 ## Disclaimer & Support
 
 > [!IMPORTANT]
@@ -45,7 +55,7 @@
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Xloumik/xloum-driftwm-dots.git
+git clone [https://github.com/Xloumik/xloum-driftwm-dots.git](https://github.com/Xloumik/xloum-driftwm-dots.git)
 cd xloum-driftwm-dots
 ```
 
@@ -90,16 +100,6 @@ xloum-driftwm-dots/
 ├── install.sh     # Automated Arch Linux deployment script
 └── README.md
 ```
-
----
-
-## Showcase
-
-<div align="center">
-
-![Showcase 1](assets/showcase1.jpg)
-
-</div>
 
 ---
 
