@@ -39,6 +39,8 @@ for helper in paru yay; do
 done
 
 PACMAN_PKGS=(
+  alacritty
+  kitty
   foot
   fastfetch
   fuzzel
@@ -72,7 +74,7 @@ fi
 echo "[3/3] Backing up existing configs and deploying repository files..."
 mkdir -p "$BACKUP_DIR" "$HOME/.config" "$HOME/.local/share/icons" "$HOME/.local/state" "$HOME/Pictures/Wallpapers"
 
-backup_and_copy() {
+backup_and_copy_dir() {
   local src="$1"
   local dst="$2"
   local name="$3"
@@ -84,11 +86,16 @@ backup_and_copy() {
     cp -a "$dst/." "$BACKUP_DIR/$name/" 2>/dev/null || true
   fi
 
+  mkdir -p "$dst"
   cp -a "$src/." "$dst/"
 }
 
-backup_and_copy "$REPO_DIR/config" "$HOME/.config" "config"
-backup_and_copy "$REPO_DIR/home" "$HOME" "home"
+# Deploy main repository folders matching repo layout
+backup_and_copy_dir "$REPO_DIR/config" "$HOME/.config" "config"
+backup_and_copy_dir "$REPO_DIR/home" "$HOME" "home"
+backup_and_copy_dir "$REPO_DIR/local_share" "$HOME/.local/share" "local_share"
+backup_and_copy_dir "$REPO_DIR/local_state" "$HOME/.local/state" "local_state"
+backup_and_copy_dir "$REPO_DIR/wallpapers" "$HOME/Pictures/Wallpapers" "wallpapers"
 
 if [[ -d "$REPO_DIR/icons/ArchCursorTheme" ]]; then
   if [[ -d "$HOME/.local/share/icons/ArchCursorTheme" ]]; then
@@ -98,12 +105,16 @@ if [[ -d "$REPO_DIR/icons/ArchCursorTheme" ]]; then
   rm -rf "$HOME/.local/share/icons/ArchCursorTheme"
   cp -a "$REPO_DIR/icons/ArchCursorTheme" "$HOME/.local/share/icons/"
 elif [[ -d "$REPO_DIR/icons" ]]; then
-  backup_and_copy "$REPO_DIR/icons" "$HOME/.local/share/icons" "icons"
+  backup_and_copy_dir "$REPO_DIR/icons" "$HOME/.local/share/icons" "icons"
 fi
 
-backup_and_copy "$REPO_DIR/local_share" "$HOME/.local/share" "local_share"
-backup_and_copy "$REPO_DIR/local_state" "$HOME/.local/state" "local_state"
-backup_and_copy "$REPO_DIR/wallpapers" "$HOME/Pictures/Wallpapers" "wallpapers"
+# Make driftwm helper scripts executable if deployed
+if [[ -d "$HOME/.config/driftwm/scripts" ]]; then
+  chmod +x "$HOME/.config/driftwm/scripts/"*.sh 2>/dev/null || true
+fi
+
+# Clean up editor tilde backup files (~1~, ~2~) inside ~/.config if any came over
+find "$HOME/.config" -type f -name '*~[0-9]*~' -delete 2>/dev/null || true
 
 echo ""
 echo "=========================================="
