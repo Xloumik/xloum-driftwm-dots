@@ -67,3 +67,5 @@ rm -rf "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
 mkdir -p "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
 command -v oh-my-posh >/dev/null 2>&1 || curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin
+mkdir -p "$HOME/Pictures"
+[ -d "$SCRIPT_DIR/wallpapers" ] && cp -rf "$SCRIPT_DIR/wallpapers/." "$HOME/Pictures/"
