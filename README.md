@@ -1,8 +1,8 @@
 <div align="center">
 
-# xloum-driftwm-dots
+# 🌲 xloum-driftwm-dots
 
-**A clean, dark Everforest & Osaka Jade Wayland desktop setup for Arch Linux.**
+**A clean, dark Everforest & Osaka Jade Wayland desktop setup built specifically for DriftWM on Arch Linux.**
 
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org)
 [![Wayland](https://img.shields.io/badge/Wayland-FFBC00?style=for-the-badge&logo=wayland&logoColor=black)](https://wayland.freedesktop.org)
@@ -17,9 +17,10 @@
 ## ⚠️ Disclaimer & Support
 
 > [!IMPORTANT]
+> - **Built for DriftWM:** These dotfiles are specifically configured for **DriftWM** with **Noctalia** on Wayland.
 > - **Tested Only on Arch Linux:** This setup has **only been tested on Arch Linux**. Other distributions or Arch derivatives are not officially supported.
-> - **Work in Progress:** Some bugs or minor visual quirks may still be present depending on your hardware or display setup.
-> - **Found a bug?** Feel free to message me on Telegram: **[@rlyfreak](https://t.me/rlyfreak)** — I will do my best to fix issues and keep everything clean and polished!
+> - **Work in Progress:** Minor bugs or visual quirks may still appear depending on your hardware or display setup.
+> - **Found a bug?** Message me on Telegram: **[@rlyfreak](https://t.me/rlyfreak)** — I will do my best to fix issues and keep everything clean and polished!
 
 ---
 
@@ -28,7 +29,7 @@
 | Component | Tool / Theme | Details |
 | :--- | :--- | :--- |
 | **Window Manager** | `driftwm` | Wayland compositor (`us,ua` keyboard layouts) |
-| **Desktop Shell** | `noctalia` | Bar, widgets, plugins & `Osaka jade` palette |
+| **Desktop Shell** | `noctalia` | Bar, widgets, plugins & `Osaka jade` palette (based on [nixxoq/dotfiles](https://github.com/nixxoq/dotfiles)) |
 | **Terminal** | `foot` | `Everforest-Green-Dark` & `JetBrainsMono Nerd Font` |
 | **Prompt & Fetch** | `oh-my-posh` & `fastfetch` | `everforest.omp.json` + Sixel `nyarch.png` logo |
 | **Launcher & OSD** | `fuzzel`, `wofi`, `swaync`, `swayosd` | App launcher, notifications & volume/brightness OSD |
@@ -71,6 +72,7 @@ chmod +x install.sh
 
 ```text
 xloum-driftwm-dots/
+├── assets/        # Showcase screenshots & videos
 ├── config/        # ~/.config files (driftwm, noctalia, foot, fastfetch, oh-my-posh, etc.)
 ├── home/          # Home dotfiles (.bashrc, etc.)
 ├── icons/         # Custom ArchCursorTheme
@@ -83,8 +85,28 @@ xloum-driftwm-dots/
 
 ---
 
+## 🙏 Credits
+
+- **Noctalia Shell Configuration:** Taken from and inspired by [nixxoq/dotfiles](https://github.com/nixxoq/dotfiles).
+
+---
+
+## 📸 Showcase
+
 <div align="center">
 
-<sub>Made for Arch Linux · Bugs & feedback on Telegram: <a href="https://t.me/rlyfreak">@rlyfreak</a></sub>
+<!-- Drag & drop your screenshots or .mp4 demo video here on GitHub, or uncomment below: -->
+<!-- ![Desktop Preview](assets/desktop.png) -->
+<!-- ![Terminal & Fastfetch](assets/terminal.png) -->
+
+*Screenshots and demo video coming soon!*
+
+</div>
+
+---
+
+<div align="center">
+
+<sub>Built for DriftWM on Arch Linux · Bugs & feedback on Telegram: <a href="https://t.me/rlyfreak">@rlyfreak</a></sub>
 
 </div>
