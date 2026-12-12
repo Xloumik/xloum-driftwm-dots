@@ -2,19 +2,31 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKUP_DIR="$HOME/.config-backups/xloum-driftwm-$(date +%Y%m%d-%H%M%S)"
+
+cat << 'BANNER'
+ __  ___ _                   ____       _  __ _ __        ____  __
+ \ \/ / | | ___  _   _ _ __ ___ |  _ \ _ __(_)/ _| |_ __      / /  \/  |
+  \  /| | |/ _ \| | | | '_ ` _ \| | | | '__| | |_| __\ \ /\ / /| |\/| |
+  /  \| | | (_) | |_| | | | | | | |_| | |  | |  _| |_ \ V  V / | |  | |
+ /_/\_\_|_|\___/ \__,_|_| |_| |_|____/|_|  |_|_|  \__| \_/\_/  |_|  |_|
+
+                 Arch Linux Wayland Dotfiles Installer
+BANNER
+echo ""
 
 if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
-  echo "Error: Do not run install.sh as root. Run it from a regular user with sudo privileges."
+  echo "[ERROR] Do not run install.sh as root. Run it from a regular user account with sudo privileges."
   exit 1
 fi
 
 if ! command -v pacman >/dev/null 2>&1; then
-  echo "Error: This installer only supports Arch Linux (pacman not found)."
+  echo "[ERROR] This installer only supports Arch Linux (pacman not found)."
   exit 1
 fi
 
 if ! sudo -v; then
-  echo "Error: sudo privileges are required."
+  echo "[ERROR] sudo privileges are required."
   exit 1
 fi
 
@@ -38,7 +50,7 @@ PACMAN_PKGS=(
   ttf-jetbrains-mono-nerd
 )
 
-echo "==> Updating system and installing official Arch packages..."
+echo "[1/3] Updating system and installing official Arch packages..."
 sudo pacman -Syu --needed --noconfirm "${PACMAN_PKGS[@]}"
 
 AUR_PKGS=(
@@ -47,43 +59,55 @@ AUR_PKGS=(
   oh-my-posh-bin
 )
 
+echo "[2/3] Checking AUR packages..."
 if [[ -n "$AUR_HELPER" ]]; then
-  echo "==> Installing AUR packages via $AUR_HELPER..."
+  echo "      Installing AUR packages via $AUR_HELPER..."
   "$AUR_HELPER" -S --needed --noconfirm "${AUR_PKGS[@]}" || {
-    echo "Warning: One or more AUR packages (${AUR_PKGS[*]}) were not found or failed to install. Verify package names in AUR."
+    echo "[WARN] One or more AUR packages (${AUR_PKGS[*]}) were not found or failed to install. Check package names in AUR."
   }
 else
-  echo "Warning: No AUR helper (paru/yay) found. Install these manually if needed: ${AUR_PKGS[*]}"
+  echo "[WARN] No AUR helper (paru/yay) found. Install these manually if needed: ${AUR_PKGS[*]}"
 fi
 
-echo "==> Backing up existing configs and deploying repository files..."
-mkdir -p "$HOME/.config" "$HOME/.local/share/icons" "$HOME/.local/state" "$HOME/Pictures/Wallpapers"
+echo "[3/3] Backing up existing configs and deploying repository files..."
+mkdir -p "$BACKUP_DIR" "$HOME/.config" "$HOME/.local/share/icons" "$HOME/.local/state" "$HOME/Pictures/Wallpapers"
 
-if [[ -d "$REPO_DIR/config" ]]; then
-  cp -rn "$REPO_DIR/config/." "$HOME/.config/"
-fi
+backup_and_copy() {
+  local src="$1"
+  local dst="$2"
+  local name="$3"
 
-if [[ -d "$REPO_DIR/home" ]]; then
-  cp -rn "$REPO_DIR/home/." "$HOME/"
-fi
+  [[ -d "$src" ]] || return 0
+
+  if [[ -e "$dst" && -n "$(ls -A "$dst" 2>/dev/null || true)" ]]; then
+    mkdir -p "$BACKUP_DIR/$name"
+    cp -a "$dst/." "$BACKUP_DIR/$name/" 2>/dev/null || true
+  fi
+
+  cp -a "$src/." "$dst/"
+}
+
+backup_and_copy "$REPO_DIR/config" "$HOME/.config" "config"
+backup_and_copy "$REPO_DIR/home" "$HOME" "home"
 
 if [[ -d "$REPO_DIR/icons/ArchCursorTheme" ]]; then
+  if [[ -d "$HOME/.local/share/icons/ArchCursorTheme" ]]; then
+    mkdir -p "$BACKUP_DIR/icons"
+    cp -a "$HOME/.local/share/icons/ArchCursorTheme" "$BACKUP_DIR/icons/" 2>/dev/null || true
+  fi
   rm -rf "$HOME/.local/share/icons/ArchCursorTheme"
-  cp -r "$REPO_DIR/icons/ArchCursorTheme" "$HOME/.local/share/icons/"
+  cp -a "$REPO_DIR/icons/ArchCursorTheme" "$HOME/.local/share/icons/"
 elif [[ -d "$REPO_DIR/icons" ]]; then
-  cp -rn "$REPO_DIR/icons/." "$HOME/.local/share/icons/"
+  backup_and_copy "$REPO_DIR/icons" "$HOME/.local/share/icons" "icons"
 fi
 
-if [[ -d "$REPO_DIR/local_share" ]]; then
-  cp -rn "$REPO_DIR/local_share/." "$HOME/.local/share/"
-fi
+backup_and_copy "$REPO_DIR/local_share" "$HOME/.local/share" "local_share"
+backup_and_copy "$REPO_DIR/local_state" "$HOME/.local/state" "local_state"
+backup_and_copy "$REPO_DIR/wallpapers" "$HOME/Pictures/Wallpapers" "wallpapers"
 
-if [[ -d "$REPO_DIR/local_state" ]]; then
-  cp -rn "$REPO_DIR/local_state/." "$HOME/.local/state/"
-fi
-
-if [[ -d "$REPO_DIR/wallpapers" ]]; then
-  cp -rn "$REPO_DIR/wallpapers/." "$HOME/Pictures/Wallpapers/"
-fi
-
-echo "==> Done! Reboot your system, log in to a TTY, and run: driftwm"
+echo ""
+echo "=========================================="
+echo " Done! Backups saved to:"
+echo " $BACKUP_DIR"
+echo " Reboot, log in to a TTY, and run: driftwm"
+echo "=========================================="
