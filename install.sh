@@ -138,3 +138,21 @@ printf "\n${BOLD}${GREEN}=======================================================
 printf "${BOLD}${GREEN}  Installation complete!${RESET}\n"
 printf "  Log out or run ${BOLD}reboot${RESET} to start your DriftWM + Noctalia session.\n"
 printf "${BOLD}${GREEN}====================================================================${RESET}\n\n"
+
+# --- Deploy Cursor Theme ---
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+mkdir -p "$HOME/.icons/default" "$HOME/.local/share/icons/default"
+if [ -d "$SCRIPT_DIR/icons/ArchCursorTheme" ]; then
+rm -rf "$HOME/.icons/ArchCursorTheme" "$HOME/.local/share/icons/ArchCursorTheme"
+cp -rf "$SCRIPT_DIR/icons/ArchCursorTheme" "$HOME/.icons/"
+cp -rf "$SCRIPT_DIR/icons/ArchCursorTheme" "$HOME/.local/share/icons/"
+fi
+
+cat << 'THEME' > "$HOME/.icons/default/index.theme"
+[Icon Theme]
+Inherits=ArchCursorTheme
+THEME
+cp -f "$HOME/.icons/default/index.theme" "$HOME/.local/share/icons/default/index.theme"
+
+command -v gsettings >/dev/null 2>&1 && gsettings set org.gnome.desktop.interface cursor-theme 'ArchCursorTheme' || true
+command -v gsettings >/dev/null 2>&1 && gsettings set org.gnome.desktop.interface cursor-size 24 || true
