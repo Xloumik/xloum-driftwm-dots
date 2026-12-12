@@ -70,6 +70,93 @@ animation_speed = 0.5
 
 [keybindings]
 "mod+shift+end" = "exec ~/.config/driftwm/scripts/vm-passthrough.sh"
+"alt+mod+k" = "exec ~/.config/driftwm/scripts/show-keybinds.sh"
+"ctrl+mod+w" = "move-to-snap up"
+"ctrl+mod+a" = "move-to-snap left"
+"ctrl+mod+s" = "move-to-snap down"
+"ctrl+mod+d" = "move-to-snap right"
+"mod+shift+s" = "spawn noctalia msg screenshot-region"
+"mod+w" = "focus-nearest up"
+"mod+a" = "focus-nearest left"
+"mod+s" = "focus-nearest down"
+"mod+d" = "focus-nearest right"
+"Mod+r" = "spawn driftwm msg relaunch"
+"mod+e" = "exec thunar"
+"mod+ctrl+t" = "exec ~/.config/driftwm/scripts/theme-picker.sh"
+# Core Omarchy-style window & app controls
+"mod+return" = "exec footclient"
+"mod+shift+return" = "exec ptyxis -s"
+"mod+space" = "spawn noctalia msg panel-toggle launcher"
+"XF86Search" = "exec ~/.config/driftwm/scripts/spotlight.sh"
+"mod+q" = "close-window"
+"mod+shift+q" = "suspend-window"
+"mod+shift+f" = "toggle-fullscreen"
+"mod+f" = "exec footclient"
+"mod+b" = "exec firefox"
+"mod+n" = "spawn swaync-client -t"
+"mod+escape" = "spawn ~/.config/driftwm/scripts/lock.sh"
+"mod+ctrl+l" = "spawn ~/.config/driftwm/scripts/lock.sh"
+"mod+alt+shift+q" = "exec systemctl poweroff"
+
+# Window sizing & pinning (Omarchy + driftwm canvas)
+"mod+m" = "fit-window-snapped"
+"mod+shift+m" = "fit-window"
+"mod+t" = "exec foot"
+"mod+c" = "center-window"
+"mod+x" = "focus-center"
+"mod+o" = "zoom-to-fit"
+"XF86LaunchA" = "home-toggle"
+
+# Focus & movement (Arrows + Vim keys)
+"mod+left" = "focus-nearest left"
+"mod+right" = "focus-nearest right"
+"mod+up" = "focus-nearest up"
+"mod+down" = "focus-nearest down"
+
+"mod+shift+left" = "move-to-snap left"
+"mod+shift+right" = "move-to-snap right"
+"mod+shift+up" = "move-to-snap up"
+"mod+shift+down" = "move-to-snap down"
+"mod+shift+h" = "move-to-snap left"
+"mod+shift+l" = "move-to-snap right"
+"mod+shift+k" = "move-to-snap up"
+"mod+shift+j" = "move-to-snap down"
+
+# Omarchy-style resize steps
+"mod+minus" = "shrink-window right"
+"mod+equal" = "grow-window right"
+"mod+shift+minus" = "shrink-window down"
+"mod+shift+equal" = "grow-window down"
+"mod+ctrl+equal" = "zoom-in"
+"mod+ctrl+minus" = "zoom-out"
+"mod+ctrl+0" = "zoom-reset"
+
+# Bookmarks (workspace-like jumping: mod+1..4, move: mod+shift+1..4, save: mod+ctrl+1..4)
+"mod+1" = "go-to-bookmark 1"
+"mod+2" = "go-to-bookmark 2"
+"mod+3" = "go-to-bookmark 3"
+"mod+4" = "go-to-bookmark 4"
+"mod+shift+1" = "move-to-bookmark 1"
+"mod+shift+2" = "move-to-bookmark 2"
+"mod+shift+3" = "move-to-bookmark 3"
+"mod+shift+4" = "move-to-bookmark 4"
+"mod+ctrl+1" = "set-bookmark 1"
+"mod+ctrl+2" = "set-bookmark 2"
+"mod+ctrl+3" = "set-bookmark 3"
+"mod+ctrl+4" = "set-bookmark 4"
+
+# Screenshots (Omarchy Print keys + macOS-style fallback)
+"Print" = "spawn noctalia msg screenshot-region"
+"shift+Print" = "spawn noctalia msg screenshot-fullscreen"
+"mod+Print" = "spawn noctalia msg screenshot-window"
+
+# Media & brightness keys
+"XF86AudioRaiseVolume" = "spawn swayosd-client --output-volume raise"
+"XF86AudioLowerVolume" = "spawn swayosd-client --output-volume lower"
+"XF86AudioMute" = "spawn swayosd-client --output-volume mute-toggle"
+"XF86MonBrightnessUp" = "spawn swayosd-client --brightness raise"
+"XF86MonBrightnessDown" = "spawn swayosd-client --brightness lower"
+
 
 [mouse.on-canvas]
 "mod+ctrl+wheel-up" = "zoom-in"

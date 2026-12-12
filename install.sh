@@ -11,7 +11,7 @@ PACMAN_PKGS=(
     swaync swayosd thunar
     kvantum kvantum-qt5
     easyeffects fastfetch 
-    grim slurp wl-clipboard unzip
+    grim slurp wl-clipboard unzip unzip
     networkmanager upower smartmontools
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
 )
@@ -58,16 +58,16 @@ if [ -d "$BACKUP_DIR" ]; then
 fi
 echo "Перезавантаж сесію або запусти driftwm."
 
-# --- Sync all configs & terminal/noctalia colors ---
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-mkdir -p "$HOME/.config"
-rm -rf "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
-[ -d "$SCRIPT_DIR/config" ] && cp -rf "$SCRIPT_DIR/config/." "$HOME/.config/"
-[ -d "$SCRIPT_DIR/home" ] && cp -rf "$SCRIPT_DIR/home/." "$HOME/"
-mkdir -p "$HOME/Pictures"
-[ -d "$SCRIPT_DIR/wallpapers" ] && cp -rf "$SCRIPT_DIR/wallpapers/." "$HOME/Pictures/"
 
-# --- Install Oh My Posh from AUR & Wallpapers ---
+# --- Sync all configs, Noctalia colors & AUR oh-my-posh ---
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+mkdir -p "$HOME/.config" "$HOME/.local/share" "$HOME/Pictures"
+rm -rf "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0" "$HOME/.config/noctalia" "$HOME/.cache/noctalia"
+[ -d "$SCRIPT_DIR/config" ] && cp -rf "$SCRIPT_DIR/config/." "$HOME/.config/"
+[ -d "$SCRIPT_DIR/local_share" ] && cp -rf "$SCRIPT_DIR/local_share/." "$HOME/.local/share/"
+[ -d "$SCRIPT_DIR/home" ] && cp -rf "$SCRIPT_DIR/home/." "$HOME/"
+[ -d "$SCRIPT_DIR/wallpapers" ] && cp -rf "$SCRIPT_DIR/wallpapers/." "$HOME/Pictures/"
+rm -f "$HOME/.local/bin/oh-my-posh"
 if ! command -v oh-my-posh >/dev/null 2>&1; then
   if command -v paru >/dev/null 2>&1; then
     paru -S --noconfirm oh-my-posh-bin
@@ -75,5 +75,3 @@ if ! command -v oh-my-posh >/dev/null 2>&1; then
     yay -S --noconfirm oh-my-posh-bin
   fi
 fi
-mkdir -p "$HOME/Pictures"
-[ -d "$SCRIPT_DIR/wallpapers" ] && cp -rf "$SCRIPT_DIR/wallpapers/." "$HOME/Pictures/"
