@@ -1,0 +1,32 @@
+{
+  "active": {},
+  "availability": {},
+  "counters": {
+    "60B26Z3FS:error-log-entries": 0,
+    "60B26Z3FS:interface-crc": 0,
+    "60B26Z3FS:pending": 0,
+    "60B26Z3FS:reallocated": 0,
+    "60B26Z3FS:spin-retry": 0,
+    "60B26Z3FS:uncorrectable": 0,
+    "GSX002442:error-log-entries": 0,
+    "GSX002442:interface-crc": 43,
+    "GSX002442:unsafe-shutdowns": 528
+  },
+  "dismissed": {},
+  "inventory": {
+    "60B26Z3FS": {
+      "device": "/dev/sda",
+      "drive": "TOSHIBA HDWD110",
+      "id": "60B26Z3FS",
+      "kind": "hdd",
+      "missing_scans": 0
+    },
+    "GSX002442": {
+      "device": "/dev/sdb",
+      "drive": "SSDPR-CX400-256",
+      "id": "GSX002442",
+      "kind": "ssd",
+      "missing_scans": 0
+    }
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "drives": {
+    "60B26Z3FS": {
+      "kind": "hdd",
+      "name": "TOSHIBA HDWD110",
+      "samples": [
+        {
+          "epoch": 1796562464,
+          "storage_usage_percent": 1.4
+        },
+        {
+          "epoch": 1796566350,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 1.5,
+          "temperature_c": 29
+        },
+        {
+          "epoch": 1796569969,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 1.9,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1796573587,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 1.9,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1796577199,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 3.3,
+          "temperature_c": 29
+        },
+        {
+          "epoch": 1796580817,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 3.5,
+          "temperature_c": 29
+        },
+        {
+          "epoch": 1796584434,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 3.5,
+          "temperature_c": 29
+        },
+        {
+          "epoch": 1796588049,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 3.6,
+          "temperature_c": 29
+        },
+        {
+          "epoch": 1796591666,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 3.6,
+          "temperature_c": 29
+        },
+        {
+          "epoch": 1796649131,
+          "hotspot_temperature_c": 23,
+          "storage_usage_percent": 3.6,
+          "temperature_c": 23
+        },
+        {
+          "epoch": 1796652746,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 3.8,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1796656366,
+          "hotspot_temperature_c": 31,
+          "storage_usage_percent": 4,
+          "temperature_c": 31
+        },
+        {
+          "epoch": 1796659986,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 4,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1796848074,
+          "storage_usage_percent": 4
+        },
+        {
+          "epoch": 1796852559,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 4,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1796925317,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 4,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1796929397,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 4.6,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1796933007,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 4.7,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1796993092,
+          "hotspot_temperature_c": 21,
+          "storage_usage_percent": 4.7,
+          "temperature_c": 21
+        },
+        {
+          "epoch": 1796996922,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 4.7,
+          "temperature_c": 29
+        },
+        {
+          "epoch": 1797004180,
+          "hotspot_temperature_c": 24,
+          "storage_usage_percent": 4.7,
+          "temperature_c": 24
+        },
+        {
+          "epoch": 1797007790,
+          "hotspot_temperature_c": 30,
+          "storage_usage_percent": 4.7,
+          "temperature_c": 30
+        },
+        {
+          "epoch": 1797018066,
+          "storage_usage_percent": 4.7
+        },
+        {
+          "epoch": 1797022524,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 6.4,
+          "temperature_c": 29
+        },
+        {
+          "epoch": 1797066335,
+          "hotspot_temperature_c": 21,
+          "storage_usage_percent": 6.4,
+          "temperature_c": 21
+        },
+        {
+          "epoch": 1797069949,
+          "hotspot_temperature_c": 29,
+          "storage_usage_percent": 7,
+          "temperature_c": 29
+        }
+      ]
+    },
+    "GSX002442": {
+      "kind": "ssd",
+      "name": "SSDPR-CX400-256",
+      "samples": [
+        {
+          "epoch": 1796562464
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796566350,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796569969,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796573587,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796577199,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796580817,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796584434,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796588049,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796591666,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796649131,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796652746,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796656366,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55602646614016,
+          "epoch": 1796659986,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "epoch": 1796848074
+        },
+        {
+          "data_written_bytes": 55821689946112,
+          "epoch": 1796852559,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55888261939200,
+          "epoch": 1796925317,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55888261939200,
+          "epoch": 1796929397,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55888261939200,
+          "epoch": 1796933007,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55888261939200,
+          "epoch": 1796993092,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55888261939200,
+          "epoch": 1796996922,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55888261939200,
+          "epoch": 1797004180,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55888261939200,
+          "epoch": 1797007790,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "epoch": 1797018066
+        },
+        {
+          "data_written_bytes": 55920474193920,
+          "epoch": 1797022524,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55920474193920,
+          "epoch": 1797066335,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        },
+        {
+          "data_written_bytes": 55920474193920,
+          "epoch": 1797069949,
+          "hotspot_temperature_c": 33,
+          "remaining_life_percent": 100,
+          "temperature_c": 33
+        }
+      ]
+    }
+  },
+  "schema": 1,
+  "updated_at_epoch": 1797069949
+}

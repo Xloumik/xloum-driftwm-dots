@@ -1,0 +1,13 @@
+{
+  "Applications": [
+    "/usr/share/applications/foot.desktop",
+    "/home/xloum/.local/share/applications/vmware-workstation.desktop",
+    "/usr/share/applications/com.ayugram.desktop.desktop",
+    "/usr/share/applications/spotify-launcher.desktop",
+    "/usr/share/applications/firefox.desktop",
+    "/usr/share/applications/kvantummanager.desktop",
+    "/usr/local/share/applications/vmware-workstation.desktop",
+    "/usr/share/applications/org.qbittorrent.qBittorrent.desktop",
+    "/usr/share/applications/vesktop.desktop"
+  ]
+}
