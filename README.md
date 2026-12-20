@@ -1,6 +1,6 @@
 <div align="center">
-     ARCHIVED;
-# xloum-driftwm-dots
+     
+# ARCHVED: xloum-driftwm-dots
 
 **A clean, dark Everforest & Osaka Jade Wayland desktop setup built specifically for DriftWM on Arch Linux.**
 
